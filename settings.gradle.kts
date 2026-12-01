@@ -1,0 +1,1 @@
+rootProject.name = "adventofcode_2026"
