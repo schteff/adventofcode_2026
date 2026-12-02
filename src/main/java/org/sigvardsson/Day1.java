@@ -1,11 +1,9 @@
 package org.sigvardsson;
 
-import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Comparator.reverseOrder;
 import static java.util.stream.Collectors.groupingBy;
 import static java.util.stream.Collectors.toSet;
 
-import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -13,11 +11,10 @@ import java.util.TreeMap;
 
 public class Day1 {
 
-	public Day1() throws IOException {
-		byte[] bytes = getClass().getClassLoader().getResourceAsStream("day1.txt").readAllBytes();
-		List<Integer> input = new String(bytes, UTF_8).lines().map(Integer::parseInt).toList();
+	public Day1(String input) {
+		List<Integer> ids = input.lines().map(Integer::parseInt).toList();
 
-		var groupedByCount = input.stream().collect(groupingBy(nr -> getCount(nr, input), TreeMap::new, toSet()));
+		var groupedByCount = ids.stream().collect(groupingBy(nr -> getCount(nr, ids), TreeMap::new, toSet()));
 
 		var maxCounts = groupedByCount.keySet().stream().sorted(reverseOrder()).limit(3).toList();
 		Optional<Integer> part1Result = maxCounts.stream()
